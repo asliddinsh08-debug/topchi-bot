@@ -1,0 +1,36 @@
+name: Run TOPCHI bot temporarily
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+      ADMIN_ID: ${{ secrets.ADMIN_ID }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate required secrets
+        run: |
+          test -n "$BOT_TOKEN" || (echo "BOT_TOKEN secret is missing" && exit 1)
+          test -n "$ADMIN_ID" || (echo "ADMIN_ID secret is missing" && exit 1)
+
+      - name: Start TOPCHI bot
+        run: python main.py

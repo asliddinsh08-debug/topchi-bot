@@ -42,6 +42,19 @@ python main.py
 
 Bot polling rejimida ishlaydi. `topchi.db` fayli birinchi ishga tushirishda avtomatik yaratiladi.
 
+## GitHub Actions orqali vaqtinchalik test
+
+Repository sozlamalarida **Settings → Secrets and variables → Actions** bo‘limidan quyidagi repository secret’larni yarating:
+
+```text
+BOT_TOKEN = BotFather bergan token
+ADMIN_ID = Telegram numeric user ID
+```
+
+Keyin GitHub’dagi **Actions → Run TOPCHI bot temporarily → Run workflow** orqali ishga tushiring. Workflow tokenni kodga yozmaydi va secret qiymatlarini logga chiqarmaydi.
+
+Bu konfiguratsiya faqat vaqtinchalik test uchun. GitHub Actions job’i cheklangan vaqt ishlaydi; job tugaganda polling bot ham to‘xtaydi. 24/7 ishlash uchun doimiy hosting kerak bo‘ladi.
+
 ## Litsenziya
 
 Ushbu loyiha TOPCHI botining boshlang‘ich versiyasi sifatida tayyorlangan.

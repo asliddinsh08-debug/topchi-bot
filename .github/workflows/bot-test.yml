@@ -11,8 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
-      BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-      ADMIN_ID: ${{ secrets.ADMIN_ID }}
+      BOT_TOKEN: ${{9227089887:AAEYqZg9fzLbCv8wTnpCf30KiLCqo_vsRFs }}
+      ADMIN_ID: ${{5827730397 }}
 
     steps:
       - name: Checkout repository
